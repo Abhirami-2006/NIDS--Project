@@ -1,0 +1,13 @@
+Dataset Name: NSL-KDD
+
+Rows:
+125973
+
+Columns:
+43
+
+Target:
+Normal or Attack
+
+Missing Values:
+None

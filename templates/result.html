@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .safe {
+            color: #2ecc71;
+        }
+
+        .attack {
+            color: #e74c3c;
+        }
+
+        ul, ol {
+            line-height: 2;
+        }
+
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Standardized button styles via links for better semantic HTML */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #34495e;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.2s ease;
+        }
+
+        .btn:hover {
+            background: #2c3e50;
+        }
+
+        .btn-secondary {
+            background: #7f8c8d;
+        }
+
+        .btn-secondary:hover {
+            background: #95a5a6;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+
+    <div class="logo">
+        🛡 NIDS Console
+    </div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/predict">Analyze</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
+
+</div>
+    <div class="card">
+        <h1>Prediction Result</h1>
+
+        {% if prediction == "SAFE TRAFFIC" %}
+            <h2 class="safe">✅ SAFE TRAFFIC</h2>
+            <p>The entered network traffic appears normal and does not show strong indicators of malicious behavior.</p>
+        {% else %}
+            <h2 class="attack">🚨 ATTACK DETECTED</h2>
+            <p>The entered network traffic matches known patterns of malicious activity.</p>
+        {% endif %}
+    </div>
+
+    {% if prediction != "SAFE TRAFFIC" %}
+        <div class="card">
+            <h2>Top Factors Considered By AI</h2>
+            <ol>
+                {% for feature, value in top_features %}
+                    <li>
+                        <strong>{{ feature }}</strong> (Impact Score: {{ value }})
+                    </li>
+                {% endfor %}
+            </ol>
+        </div>
+
+        <div class="card">
+            <h2>Possible Reasons For Attack Detection</h2>
+            {% if explanations %}
+                <ul>
+                    {% for explanation in explanations %}
+                        <li>{{ explanation }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>The model detected suspicious behavior based on a combination of network features.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    <div class="card">
+        <h2>Traffic Details</h2>
+        <ul>
+            <li><strong>Duration:</strong> {{ feature_values.duration }}</li>
+            <li><strong>Protocol:</strong> {{ feature_values.protocol_type }}</li>
+            <li><strong>Service:</strong> {{ feature_values.service }}</li>
+            <li><strong>Flag:</strong> {{ feature_values.flag }}</li>
+            <li><strong>Source Bytes:</strong> {{ feature_values.src_bytes }}</li>
+            <li><strong>Destination Bytes:</strong> {{ feature_values.dst_bytes }}</li>
+            <li><strong>Connection Count:</strong> {{ feature_values.count }}</li>
+            <li><strong>Service Count:</strong> {{ feature_values.srv_count }}</li>
+        </ul>
+    </div>
+
+    <div class="actions">
+        {% if prediction != "SAFE TRAFFIC" %}
+            <a href="/dashboard" class="btn">View Dashboard</a>
+        {% endif %}
+        <a href="/predict" class="btn btn-secondary">Analyze Again</a>
+    </div>
+
+</body>
+</html>

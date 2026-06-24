@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <title>Traffic Analysis</title>
+</head>
+<body>
+    <div class="navbar">
+
+    <div class="logo">
+        🛡 NIDS Console
+    </div>
+
+    <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/predict">Analyze Traffic</a>
+</div>
+
+</div>
+
+<h1>Network Traffic Analysis</h1>
+
+<form action="/result" method="POST">
+
+    <label>Duration:</label>
+    <input type="number" name="duration" required>
+    <br><br>
+
+    <label>Protocol:</label>
+
+    <select name="protocol_type">
+
+        <option value="tcp">TCP</option>
+
+        <option value="udp">UDP</option>
+
+        <option value="icmp">ICMP</option>
+
+    </select>
+
+    <br><br>
+
+    <label>Service:</label>
+
+    <select name="service">
+
+        <option value="http">HTTP</option>
+
+        <option value="ftp_data">FTP</option>
+
+        <option value="smtp">SMTP</option>
+
+    </select>
+
+    <br><br>
+
+    <label>Flag:</label>
+
+    <select name="flag">
+
+        <option value="SF">SF</option>
+
+        <option value="REJ">REJ</option>
+
+        <option value="S0">S0</option>
+
+    </select>
+
+    <br><br>
+
+    <label>Source Bytes:</label>
+    <input type="number" name="src_bytes" required>
+    <br><br>
+
+    <label>Destination Bytes:</label>
+    <input type="number" name="dst_bytes" required>
+    <br><br>
+
+    <label>Count:</label>
+    <input type="number" name="count" required>
+    <br><br>
+
+    <label>Service Count:</label>
+    <input type="number" name="srv_count" required>
+    <br><br>
+
+    <button type="submit">
+        Analyze
+    </button>
+
+</form>
+
+</body>
+</html>
